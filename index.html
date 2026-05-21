@@ -1,0 +1,1643 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EXSEA | Made in Japan Quality Vehicle Export</title>
+  <meta name="description" content="EXSEAは日本品質を信念に、Dealer trade-inを強みにした車両買い付け、ヤード作業、写真管理、船積みBookingまで一括対応する車両輸出会社です。">
+  <style>
+    :root {
+      --ink: #111923;
+      --muted: #607080;
+      --paper: #f4f7f8;
+      --white: #ffffff;
+      --navy: #071f33;
+      --blue: #0e4b72;
+      --red: #c9282d;
+      --gold: #b99448;
+      --steel: #d9e2e7;
+      --line: rgba(17, 25, 35, .12);
+      --shadow: 0 22px 55px rgba(7, 31, 51, .16);
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: "Yu Gothic", "Hiragino Sans", "Meiryo", system-ui, sans-serif;
+      line-height: 1.72;
+    }
+
+    a { color: inherit; }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255, 255, 255, .92);
+      border-bottom: 1px solid rgba(17, 25, 35, .08);
+      backdrop-filter: blur(16px);
+    }
+
+    .topbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 13px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      font-weight: 900;
+      letter-spacing: .03em;
+      white-space: nowrap;
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      color: var(--white);
+      background: linear-gradient(135deg, var(--navy), var(--red));
+      border-radius: 7px;
+      font-size: 18px;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 17px;
+      color: #2d3b47;
+      font-size: 13px;
+      font-weight: 800;
+      flex-wrap: wrap;
+    }
+
+    .nav a {
+      text-decoration: none;
+    }
+
+    .nav .nav-cta {
+      padding: 9px 13px;
+      color: var(--white);
+      background: var(--red);
+      border-radius: 7px;
+    }
+
+    .hero {
+      min-height: 88vh;
+      color: var(--white);
+      display: flex;
+      align-items: stretch;
+      background:
+        linear-gradient(90deg, rgba(3, 15, 25, .94) 0%, rgba(7, 31, 51, .82) 41%, rgba(7, 31, 51, .36) 72%, rgba(7, 31, 51, .08) 100%),
+        url("assets/exsea-port-hero.png") center right / cover no-repeat;
+    }
+
+    .hero-inner {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 88px 22px 32px;
+      display: grid;
+      align-content: center;
+    }
+
+    .eyebrow {
+      width: fit-content;
+      margin: 0 0 18px;
+      padding: 7px 12px;
+      color: rgba(255, 255, 255, .94);
+      background: rgba(255, 255, 255, .12);
+      border: 1px solid rgba(255, 255, 255, .22);
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 900;
+    }
+
+    h1, h2, h3, p { margin: 0; }
+
+    h1 {
+      max-width: 820px;
+      font-size: clamp(40px, 7.4vw, 84px);
+      line-height: 1.03;
+      letter-spacing: 0;
+    }
+
+    .hero-lead {
+      max-width: 720px;
+      margin-top: 24px;
+      color: rgba(255, 255, 255, .88);
+      font-size: 18px;
+    }
+
+    .hero-actions {
+      margin-top: 32px;
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      min-height: 47px;
+      border: 0;
+      border-radius: 7px;
+      padding: 12px 17px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font: inherit;
+      font-weight: 900;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      color: var(--white);
+      background: var(--red);
+      box-shadow: 0 15px 30px rgba(201, 40, 45, .28);
+    }
+
+    .btn-secondary {
+      color: var(--white);
+      background: rgba(255, 255, 255, .13);
+      border: 1px solid rgba(255, 255, 255, .26);
+    }
+
+    .hero-proof {
+      max-width: 1000px;
+      margin-top: 68px;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      border: 1px solid rgba(255, 255, 255, .16);
+      border-radius: 8px;
+      overflow: hidden;
+      background: rgba(255, 255, 255, .13);
+    }
+
+    .proof-item {
+      padding: 18px;
+      min-height: 124px;
+      background: rgba(3, 15, 25, .58);
+      border-right: 1px solid rgba(255, 255, 255, .12);
+    }
+
+    .proof-item:last-child { border-right: 0; }
+
+    .proof-item strong {
+      display: block;
+      font-size: 23px;
+      line-height: 1.18;
+    }
+
+    .proof-item span {
+      display: block;
+      margin-top: 8px;
+      color: rgba(255, 255, 255, .76);
+      font-size: 13px;
+    }
+
+    section {
+      padding: 82px 22px;
+    }
+
+    .section-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    .section-head {
+      max-width: 790px;
+      margin-bottom: 36px;
+    }
+
+    .kicker {
+      margin-bottom: 8px;
+      color: var(--red);
+      font-size: 13px;
+      font-weight: 900;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+    }
+
+    h2 {
+      font-size: clamp(29px, 4vw, 47px);
+      line-height: 1.15;
+      letter-spacing: 0;
+    }
+
+    h3 {
+      font-size: 21px;
+      line-height: 1.35;
+      letter-spacing: 0;
+    }
+
+    .lead {
+      margin-top: 14px;
+      color: var(--muted);
+      font-size: 17px;
+    }
+
+    .white { background: var(--white); }
+    .dark { color: var(--white); background: var(--navy); }
+    .dark .lead, .dark .kicker { color: rgba(255, 255, 255, .72); }
+
+    .problem-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .statement {
+      padding: 30px;
+      border-left: 6px solid var(--red);
+      border-radius: 8px;
+      background: #fef7f7;
+      box-shadow: var(--shadow);
+    }
+
+    .statement p {
+      font-size: 21px;
+      line-height: 1.55;
+      font-weight: 900;
+    }
+
+    .pain-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .pain {
+      padding: 19px;
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+    }
+
+    .pain b {
+      display: block;
+      margin-bottom: 5px;
+    }
+
+    .pain span {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .value-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .value-card {
+      min-height: 260px;
+      padding: 25px;
+      border-radius: 8px;
+      background: var(--white);
+      border: 1px solid var(--line);
+      box-shadow: 0 12px 34px rgba(7, 31, 51, .07);
+    }
+
+    .icon {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      color: var(--white);
+      background: var(--blue);
+      border-radius: 7px;
+      font-weight: 900;
+      margin-bottom: 16px;
+    }
+
+    .value-card:nth-child(2) .icon { background: var(--red); }
+    .value-card:nth-child(3) .icon { background: var(--gold); }
+
+    .value-card p,
+    .process-card p,
+    .market-card p {
+      margin-top: 10px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .process {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .process-card {
+      position: relative;
+      min-height: 185px;
+      padding: 18px;
+      color: var(--ink);
+      background: var(--white);
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, .14);
+    }
+
+    .process-card::after {
+      content: ">";
+      position: absolute;
+      top: 50%;
+      right: -10px;
+      z-index: 2;
+      transform: translateY(-50%);
+      color: var(--red);
+      font-weight: 900;
+    }
+
+    .process-card:last-child::after { display: none; }
+
+    .process-card small {
+      display: inline-grid;
+      place-items: center;
+      width: 28px;
+      height: 28px;
+      margin-bottom: 12px;
+      color: var(--white);
+      background: var(--navy);
+      border-radius: 6px;
+      font-weight: 900;
+    }
+
+    .trade-grid {
+      display: grid;
+      grid-template-columns: .95fr 1.05fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .feature-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .feature {
+      display: grid;
+      grid-template-columns: 28px 1fr;
+      gap: 11px;
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--white);
+    }
+
+    .check {
+      width: 25px;
+      height: 25px;
+      display: grid;
+      place-items: center;
+      color: var(--white);
+      background: var(--red);
+      border-radius: 6px;
+      font-weight: 900;
+      line-height: 1;
+    }
+
+    .feature p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .side-panel {
+      padding: 30px;
+      color: var(--white);
+      background: linear-gradient(135deg, var(--navy), #123d5a);
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+      display: grid;
+      align-content: center;
+    }
+
+    .side-panel h3 {
+      font-size: 32px;
+      line-height: 1.22;
+    }
+
+    .side-panel p {
+      margin-top: 16px;
+      color: rgba(255, 255, 255, .8);
+    }
+
+    .markets {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .market-card {
+      padding: 22px;
+      background: #fbfcfd;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+    }
+
+    .market-card strong {
+      display: block;
+      color: var(--blue);
+      margin-bottom: 8px;
+    }
+
+    .inventory-showcase {
+      background: var(--white);
+    }
+
+    .inventory-panel {
+      display: grid;
+      grid-template-columns: .95fr 1.05fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .inventory-visual {
+      min-height: 430px;
+      padding: 28px;
+      color: var(--white);
+      background:
+        linear-gradient(140deg, rgba(7, 31, 51, .96), rgba(201, 40, 45, .54)),
+        url("assets/exsea-port-hero.png") center / cover no-repeat;
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+      display: grid;
+      align-content: end;
+    }
+
+    .inventory-visual h3 {
+      max-width: 520px;
+      font-size: 34px;
+      line-height: 1.2;
+    }
+
+    .inventory-visual p {
+      max-width: 560px;
+      margin-top: 12px;
+      color: rgba(255, 255, 255, .82);
+    }
+
+    .inventory-card {
+      padding: 28px;
+      background: #f8fafb;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      display: grid;
+      align-content: center;
+    }
+
+    .inventory-badge {
+      width: fit-content;
+      margin-bottom: 14px;
+      padding: 7px 11px;
+      color: var(--white);
+      background: var(--red);
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    .inventory-list {
+      display: grid;
+      gap: 10px;
+      margin: 22px 0;
+    }
+
+    .inventory-list div {
+      display: grid;
+      grid-template-columns: 24px 1fr;
+      gap: 10px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .inventory-list span {
+      width: 22px;
+      height: 22px;
+      display: grid;
+      place-items: center;
+      color: var(--white);
+      background: var(--blue);
+      border-radius: 5px;
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    .inventory-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-outline-dark {
+      color: var(--navy);
+      background: var(--white);
+      border: 1px solid var(--line);
+    }
+
+    .video-grid {
+      display: grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .video-feature,
+    .video-card {
+      overflow: hidden;
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: 0 12px 34px rgba(7, 31, 51, .07);
+    }
+
+    .video-frame {
+      position: relative;
+      min-height: 310px;
+      display: grid;
+      place-items: center;
+      color: var(--white);
+      background:
+        linear-gradient(135deg, rgba(7, 31, 51, .92), rgba(14, 75, 114, .58)),
+        url("assets/exsea-port-hero.png") center / cover no-repeat;
+    }
+
+    .video-stack {
+      display: grid;
+      gap: 18px;
+    }
+
+    .video-card .video-frame {
+      min-height: 172px;
+    }
+
+    .play {
+      width: 64px;
+      height: 64px;
+      display: grid;
+      place-items: center;
+      background: rgba(201, 40, 45, .92);
+      border-radius: 50%;
+      font-size: 24px;
+      line-height: 1;
+      box-shadow: 0 18px 35px rgba(0, 0, 0, .28);
+    }
+
+    .video-body {
+      padding: 22px;
+    }
+
+    .video-body p {
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .video-link {
+      margin-top: 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--red);
+      font-size: 13px;
+      font-weight: 900;
+      text-decoration: none;
+    }
+
+    .recruit-hero {
+      display: grid;
+      grid-template-columns: .9fr 1.1fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .recruit-message {
+      padding: 30px;
+      color: var(--white);
+      background: linear-gradient(135deg, #071f33, #0e4b72);
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+      display: grid;
+      align-content: center;
+    }
+
+    .recruit-message h3 {
+      font-size: 32px;
+      line-height: 1.22;
+    }
+
+    .recruit-message p {
+      margin-top: 14px;
+      color: rgba(255, 255, 255, .8);
+    }
+
+    .role-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .role-card {
+      padding: 22px;
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+    }
+
+    .role-card strong {
+      display: inline-block;
+      margin-bottom: 10px;
+      padding: 5px 9px;
+      color: var(--white);
+      background: var(--blue);
+      border-radius: 999px;
+      font-size: 12px;
+      line-height: 1.2;
+    }
+
+    .role-card p {
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .application-panel {
+      margin-top: 24px;
+      display: grid;
+      grid-template-columns: .85fr 1.15fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .application-note {
+      padding: 26px;
+      background: #f8fafb;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+    }
+
+    .application-note p {
+      margin-top: 10px;
+      color: var(--muted);
+    }
+
+    .cta-band {
+      padding: 0 22px 82px;
+      background: var(--white);
+    }
+
+    .cta-panel {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 38px;
+      color: var(--white);
+      background:
+        linear-gradient(90deg, rgba(7, 31, 51, .96), rgba(7, 31, 51, .82)),
+        url("assets/exsea-port-hero.png") center / cover no-repeat;
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .cta-panel p {
+      margin-top: 9px;
+      color: rgba(255, 255, 255, .82);
+    }
+
+    .form-section {
+      background: #eef3f5;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: .85fr 1.15fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .contact-copy {
+      padding: 28px;
+      background: var(--white);
+      border-radius: 8px;
+      border: 1px solid var(--line);
+    }
+
+    .contact-copy ul {
+      margin: 16px 0 0;
+      padding-left: 20px;
+      color: var(--muted);
+    }
+
+    form {
+      padding: 28px;
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: 0 12px 34px rgba(7, 31, 51, .08);
+    }
+
+    .field-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    label {
+      display: grid;
+      gap: 7px;
+      color: #243444;
+      font-size: 13px;
+      font-weight: 900;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      border: 1px solid #cdd8df;
+      border-radius: 7px;
+      padding: 12px 12px;
+      color: var(--ink);
+      background: #fff;
+      font: inherit;
+      font-size: 14px;
+    }
+
+    textarea {
+      min-height: 124px;
+      resize: vertical;
+    }
+
+    .full { grid-column: 1 / -1; }
+
+    .choice-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 14px 0;
+    }
+
+    .choice {
+      display: grid;
+      grid-template-columns: 18px 1fr;
+      align-items: start;
+      gap: 10px;
+      padding: 13px;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      background: #f8fafb;
+      font-weight: 800;
+    }
+
+    .choice input {
+      width: 18px;
+      margin-top: 4px;
+    }
+
+    .choice span {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .form-note {
+      margin-top: 13px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .submit-row {
+      margin-top: 18px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn-dark {
+      color: var(--white);
+      background: var(--navy);
+    }
+
+    .status {
+      color: var(--blue);
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .faq-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .faq {
+      padding: 22px;
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+    }
+
+    .faq p {
+      margin-top: 9px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    footer {
+      padding: 34px 22px;
+      color: rgba(255, 255, 255, .72);
+      background: #03101b;
+      font-size: 13px;
+    }
+
+    footer .section-inner {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .editor {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 30;
+      width: min(360px, calc(100vw - 36px));
+      padding: 12px;
+      color: var(--white);
+      background: rgba(3, 16, 27, .94);
+      border: 1px solid rgba(255, 255, 255, .12);
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+    }
+
+    .editor-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13px;
+      font-weight: 900;
+    }
+
+    .editor-actions {
+      margin-top: 10px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+    }
+
+    .editor button {
+      border: 0;
+      border-radius: 6px;
+      padding: 9px 8px;
+      color: var(--white);
+      background: rgba(255, 255, 255, .13);
+      font: inherit;
+      font-size: 12px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .editor button.primary {
+      background: var(--red);
+    }
+
+    .editor small {
+      display: block;
+      margin-top: 8px;
+      color: rgba(255, 255, 255, .68);
+      font-size: 11px;
+      line-height: 1.45;
+    }
+
+    body.editing [data-editable] {
+      outline: 2px dashed rgba(201, 40, 45, .8);
+      outline-offset: 4px;
+      cursor: text;
+    }
+
+    [data-editable]:focus {
+      outline: 3px solid rgba(14, 75, 114, .65) !important;
+      background: rgba(255, 255, 255, .08);
+    }
+
+    @media (max-width: 1020px) {
+      .hero-proof,
+      .problem-grid,
+      .trade-grid,
+      .inventory-panel,
+      .video-grid,
+      .recruit-hero,
+      .application-panel,
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .value-grid,
+      .process,
+      .markets,
+      .role-grid,
+      .faq-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .process-card::after { display: none; }
+
+      .cta-panel {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .topbar-inner {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .nav {
+        justify-content: flex-start;
+        gap: 11px;
+      }
+
+      .hero {
+        min-height: auto;
+        background:
+          linear-gradient(180deg, rgba(3, 15, 25, .94) 0%, rgba(7, 31, 51, .82) 58%, rgba(7, 31, 51, .48) 100%),
+          url("assets/exsea-port-hero.png") center / cover no-repeat;
+      }
+
+      .hero-inner {
+        padding: 64px 18px 28px;
+      }
+
+      section {
+        padding: 58px 18px;
+      }
+
+      .value-grid,
+      .process,
+      .markets,
+      .role-grid,
+      .field-grid,
+      .choice-row,
+      .faq-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .proof-item {
+        min-height: 104px;
+        border-right: 0;
+        border-bottom: 1px solid rgba(255, 255, 255, .12);
+      }
+
+      .proof-item:last-child { border-bottom: 0; }
+
+      .cta-band {
+        padding: 0 18px 58px;
+      }
+
+      .cta-panel {
+        padding: 26px;
+      }
+    }
+
+    @media print {
+      .topbar,
+      .editor,
+      .hero-actions,
+      .submit-row {
+        display: none;
+      }
+
+      body {
+        background: #fff;
+      }
+
+      section,
+      .hero {
+        break-inside: avoid;
+      }
+
+      .hero {
+        min-height: 430px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand"><span class="brand-mark">EX</span><span data-editable data-key="brand">EXSEA</span></div>
+      <nav class="nav" aria-label="ページ内ナビゲーション">
+        <a href="#strength">強み</a>
+        <a href="#process">対応範囲</a>
+        <a href="#buyer">海外バイヤー</a>
+        <a href="#inventory">在庫を見る</a>
+        <a href="#videos">動画</a>
+        <a href="#recruit">採用</a>
+        <a href="#contact" class="nav-cta">資料請求</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-inner">
+        <p class="eyebrow" data-editable data-key="hero-eyebrow">Made in Japan Quality / Vehicle Export Partner</p>
+        <h1 data-editable data-key="hero-title">日本品質の車両を、世界の次のオーナーへ。</h1>
+        <p class="hero-lead" data-editable data-key="hero-lead">
+          EXSEAは、オークション仕入れだけに依存しないDealer trade-inを強みに、買い付けからヤード作業、写真を含めた在庫管理、船積みBookingまで一括で担う日本発の車両輸出パートナーです。
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#contact">資料請求・商談相談</a>
+          <a class="btn btn-secondary" href="https://raitom-cyber.github.io/exsea-landing-page/" target="_blank" rel="noopener">在庫車両を見る</a>
+          <a class="btn btn-secondary" href="#process">輸出フローを見る</a>
+        </div>
+        <div class="hero-proof" aria-label="EXSEAの主要な提供価値">
+          <div class="proof-item">
+            <strong data-editable data-key="proof-1-title">Dealer Trade-in</strong>
+            <span data-editable data-key="proof-1-text">一般流通前の良質車両へ接点を広げ、価格と品質の両面で提案力を高めます。</span>
+          </div>
+          <div class="proof-item">
+            <strong data-editable data-key="proof-2-title">One Stop Export</strong>
+            <span data-editable data-key="proof-2-text">買い付け、陸送、ヤード作業、写真管理、書類、船積みまで一気通貫。</span>
+          </div>
+          <div class="proof-item">
+            <strong data-editable data-key="proof-3-title">Photo & Yard Control</strong>
+            <span data-editable data-key="proof-3-text">海外バイヤーが判断しやすい写真、状態情報、在庫ステータスを整備。</span>
+          </div>
+          <div class="proof-item">
+            <strong data-editable data-key="proof-4-title">Global Buyer Support</strong>
+            <span data-editable data-key="proof-4-text">国ごとのニーズ、港、書類、問い合わせ導線まで営業視点で対応。</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="white">
+      <div class="section-inner">
+        <div class="section-head">
+          <p class="kicker">Why EXSEA</p>
+          <h2 data-editable data-key="why-title">仕入れの目利きと輸出実務を、ひとつのチームで。</h2>
+          <p class="lead" data-editable data-key="why-lead">
+            海外バイヤーが求めているのは、単なる車両リストではありません。状態がわかる写真、確かな買い付け背景、港までの進行管理、そして約束通りに船に載せる実行力です。
+          </p>
+        </div>
+        <div class="problem-grid">
+          <div class="statement">
+            <p data-editable data-key="statement">
+              EXSEAは「Made in Japan Quality」を信念に、車両そのものの品質だけでなく、情報管理・作業品質・コミュニケーション品質まで日本基準で整えます。
+            </p>
+          </div>
+          <div class="pain-list">
+            <div class="pain">
+              <b data-editable data-key="pain-1-title">オークションだけでは、良い玉に届きにくい</b>
+              <span data-editable data-key="pain-1-text">競争が激しい人気車種ほど、落札価格が読みにくく、状態確認も限られます。</span>
+            </div>
+            <div class="pain">
+              <b data-editable data-key="pain-2-title">写真・状態情報が弱いと商談が止まる</b>
+              <span data-editable data-key="pain-2-text">海外バイヤーは遠隔で判断するため、写真の枚数、角度、説明の一貫性が成約率に直結します。</span>
+            </div>
+            <div class="pain">
+              <b data-editable data-key="pain-3-title">船積みまでの管理が分断されやすい</b>
+              <span data-editable data-key="pain-3-text">買い付け後の陸送、ヤード、書類、Bookingが分かれると、遅延や伝達漏れが起きます。</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="strength">
+      <div class="section-inner">
+        <div class="section-head">
+          <p class="kicker">Core Strength</p>
+          <h2 data-editable data-key="strength-title">EXSEAが選ばれる3つの理由。</h2>
+          <p class="lead" data-editable data-key="strength-lead">
+            営業・仕入れ・現場管理・輸出手配を分断せず、海外販売に必要な情報と作業を最初から逆算して設計します。
+          </p>
+        </div>
+        <div class="value-grid">
+          <article class="value-card">
+            <div class="icon">01</div>
+            <h3 data-editable data-key="value-1-title">Dealer trade-inに強い仕入れ網</h3>
+            <p data-editable data-key="value-1-text">ディーラー下取り車両を含めた仕入れ接点により、オークション相場だけでは拾いにくい良質車両を提案。状態、価格、回転率を見ながらバイヤーごとの買い付け戦略を組みます。</p>
+          </article>
+          <article class="value-card">
+            <div class="icon">02</div>
+            <h3 data-editable data-key="value-2-title">ヤード作業と写真管理まで一体化</h3>
+            <p data-editable data-key="value-2-text">入庫確認、外装・内装撮影、ダメージ箇所の記録、在庫ステータス更新まで管理。海外の販売担当者がそのまま営業に使える情報整備を目指します。</p>
+          </article>
+          <article class="value-card">
+            <div class="icon">03</div>
+            <h3 data-editable data-key="value-3-title">Bookingまで見える輸出進行</h3>
+            <p data-editable data-key="value-3-text">港、船会社、スケジュール、書類の進行を一元化し、バイヤーへの報告品質を高めます。納期不安を減らし、継続注文につながる運用をつくります。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="process" class="dark">
+      <div class="section-inner">
+        <div class="section-head">
+          <p class="kicker">One Stop Flow</p>
+          <h2 data-editable data-key="process-title">買い付けから船積みBookingまで、輸出の流れを一括管理。</h2>
+          <p class="lead" data-editable data-key="process-lead">
+            EXSEAは車両を「探して終わり」にしません。海外バイヤーが販売しやすい状態まで情報を整え、港へ送り、船積みまで進めます。
+          </p>
+        </div>
+        <div class="process">
+          <article class="process-card">
+            <small>1</small>
+            <h3 data-editable data-key="step-1-title">要望整理</h3>
+            <p data-editable data-key="step-1-text">対象国、予算、車種、年式、走行距離、RHD/LHD、用途を確認。</p>
+          </article>
+          <article class="process-card">
+            <small>2</small>
+            <h3 data-editable data-key="step-2-title">買い付け</h3>
+            <p data-editable data-key="step-2-text">オークションとDealer trade-inを組み合わせて候補車両を提案。</p>
+          </article>
+          <article class="process-card">
+            <small>3</small>
+            <h3 data-editable data-key="step-3-title">ヤード入庫</h3>
+            <p data-editable data-key="step-3-text">陸送、入庫確認、車両状態の一次チェックを実施。</p>
+          </article>
+          <article class="process-card">
+            <small>4</small>
+            <h3 data-editable data-key="step-4-title">写真・情報管理</h3>
+            <p data-editable data-key="step-4-text">外装、内装、エンジンルーム、傷、装備を販売向けに整理。</p>
+          </article>
+          <article class="process-card">
+            <small>5</small>
+            <h3 data-editable data-key="step-5-title">書類・輸出準備</h3>
+            <p data-editable data-key="step-5-text">必要書類、抹消、検査、港搬入に向けた準備を進行。</p>
+          </article>
+          <article class="process-card">
+            <small>6</small>
+            <h3 data-editable data-key="step-6-title">Shipping Booking</h3>
+            <p data-editable data-key="step-6-text">船積みBooking、スケジュール共有、出港後の報告まで対応。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="white">
+      <div class="section-inner">
+        <div class="trade-grid">
+          <div class="side-panel">
+            <h3 data-editable data-key="dealer-title">Dealer trade-inは、価格競争から品質提案へ移るための武器です。</h3>
+            <p data-editable data-key="dealer-text">海外バイヤーにとって重要なのは、安いだけの車ではなく「売れる理由が説明できる車」です。EXSEAは仕入れ背景、状態情報、写真、納期をそろえ、バイヤーが自国で販売しやすい材料を届けます。</p>
+          </div>
+          <div class="feature-list">
+            <div class="feature">
+              <span class="check">✓</span>
+              <div>
+                <h3 data-editable data-key="feature-1-title">仕入れルートの多角化</h3>
+                <p data-editable data-key="feature-1-text">オークション、ディーラー下取り、業者間情報を組み合わせ、車種ごとの最適な仕入れを検討します。</p>
+              </div>
+            </div>
+            <div class="feature">
+              <span class="check">✓</span>
+              <div>
+                <h3 data-editable data-key="feature-2-title">販売に使える情報整備</h3>
+                <p data-editable data-key="feature-2-text">海外販売ページ、SNS、WhatsApp提案に使いやすい写真と説明文を前提に管理します。</p>
+              </div>
+            </div>
+            <div class="feature">
+              <span class="check">✓</span>
+              <div>
+                <h3 data-editable data-key="feature-3-title">輸出進行の見える化</h3>
+                <p data-editable data-key="feature-3-text">買い付け後の現在地、次の作業、想定出港時期を整理し、バイヤーへの報告漏れを減らします。</p>
+              </div>
+            </div>
+            <div class="feature">
+              <span class="check">✓</span>
+              <div>
+                <h3 data-editable data-key="feature-4-title">国別ニーズに合わせた提案</h3>
+                <p data-editable data-key="feature-4-text">アフリカ、カリブ、中東、オセアニアなど、価格帯、車種、用途、ハンドル条件を踏まえた提案を行います。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="buyer">
+      <div class="section-inner">
+        <div class="section-head">
+          <p class="kicker">For Global Buyers</p>
+          <h2 data-editable data-key="buyer-title">海外バイヤーが安心して日本車を仕入れられる体制。</h2>
+          <p class="lead" data-editable data-key="buyer-lead">
+            車両の品質だけでなく、見積、写真、書類、船積み予定、問い合わせ対応まで、継続取引を前提に整えます。
+          </p>
+        </div>
+        <div class="markets">
+          <article class="market-card">
+            <strong data-editable data-key="market-1-title">Africa</strong>
+            <h3 data-editable data-key="market-1-head">実用性と価格のバランス</h3>
+            <p data-editable data-key="market-1-text">耐久性、燃費、荷室、部品供給を意識した車両提案。港や書類条件に合わせた進行管理を行います。</p>
+          </article>
+          <article class="market-card">
+            <strong data-editable data-key="market-2-title">Caribbean</strong>
+            <h3 data-editable data-key="market-2-head">小型車から商用車まで</h3>
+            <p data-editable data-key="market-2-text">限られた販売機会で選ばれる写真、価格、コンディション情報を整備します。</p>
+          </article>
+          <article class="market-card">
+            <strong data-editable data-key="market-3-title">Middle East</strong>
+            <h3 data-editable data-key="market-3-head">品質説明とグレード提案</h3>
+            <p data-editable data-key="market-3-text">グレード、装備、走行距離、外装状態を丁寧に見せ、プレミアム感のある提案を支援します。</p>
+          </article>
+          <article class="market-card">
+            <strong data-editable data-key="market-4-title">Oceania</strong>
+            <h3 data-editable data-key="market-4-head">規格と状態の透明性</h3>
+            <p data-editable data-key="market-4-text">用途、年式、検査、現地規制の確認が必要な市場に向け、誤認を避けた情報提供を重視します。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="inventory" class="inventory-showcase">
+      <div class="section-inner">
+        <div class="inventory-panel">
+          <div class="inventory-visual">
+            <h3 data-editable data-key="inventory-visual-title">Available stock from Japan, ready for global buyers.</h3>
+            <p data-editable data-key="inventory-visual-text">EXSEAが管理する在庫・販売候補車両を確認し、気になる車両はそのまま問い合わせにつなげられます。</p>
+          </div>
+          <div class="inventory-card">
+            <div class="inventory-badge" data-editable data-key="inventory-badge">Live Inventory</div>
+            <h2 data-editable data-key="inventory-title">今すぐ在庫車両を見る</h2>
+            <p class="lead" data-editable data-key="inventory-lead">
+              海外バイヤーが最初に見たいのは、実際に提案できる車両です。車種、写真、状態、価格帯を確認できる在庫ページへの導線を大きく配置しました。
+            </p>
+            <div class="inventory-list">
+              <div><span>1</span><p data-editable data-key="inventory-point-1">買い付け相談前に、現在の在庫・候補車両を確認できます。</p></div>
+              <div><span>2</span><p data-editable data-key="inventory-point-2">気になる車両を見つけたら、Stock codeを添えて問い合わせできます。</p></div>
+              <div><span>3</span><p data-editable data-key="inventory-point-3">Dealer trade-inや未掲載車両の相談にもつなげやすい導線です。</p></div>
+            </div>
+            <div class="inventory-actions">
+              <a class="btn btn-primary" href="https://raitom-cyber.github.io/exsea-landing-page/" target="_blank" rel="noopener">在庫ページを開く</a>
+              <a class="btn btn-outline-dark" href="#contact">希望条件を送る</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="videos" class="white">
+      <div class="section-inner">
+        <div class="section-head">
+          <p class="kicker">Video Library</p>
+          <h2 data-editable data-key="videos-title">動画で確認できるEXSEAの仕事。</h2>
+          <p class="lead" data-editable data-key="videos-lead">
+            買い付け、ヤード作業、写真管理、船積み準備など、海外バイヤーと応募者が事前に確認できる動画スペースです。公開時にYouTube、Vimeo、自社動画URLへ差し替えできます。
+          </p>
+        </div>
+        <div class="video-grid">
+          <article class="video-feature">
+            <div class="video-frame" aria-label="会社紹介動画のプレースホルダー">
+              <span class="play">▶</span>
+            </div>
+            <div class="video-body">
+              <h3 data-editable data-key="video-main-title">Company Introduction</h3>
+              <p data-editable data-key="video-main-text">EXSEAの信念、仕入れ体制、Dealer trade-inの強み、輸出オペレーションをまとめた会社紹介動画を配置するメイン枠です。</p>
+              <a class="video-link" href="#" data-editable data-key="video-main-link">動画URLをここに設定</a>
+            </div>
+          </article>
+          <div class="video-stack">
+            <article class="video-card">
+              <div class="video-frame" aria-label="ヤード作業動画のプレースホルダー">
+                <span class="play">▶</span>
+              </div>
+              <div class="video-body">
+                <h3 data-editable data-key="video-yard-title">Yard Operation</h3>
+                <p data-editable data-key="video-yard-text">入庫、状態確認、写真撮影、在庫ステータス管理の流れを見せる動画枠です。</p>
+                <a class="video-link" href="#" data-editable data-key="video-yard-link">動画URLをここに設定</a>
+              </div>
+            </article>
+            <article class="video-card">
+              <div class="video-frame" aria-label="採用向け動画のプレースホルダー">
+                <span class="play">▶</span>
+              </div>
+              <div class="video-body">
+                <h3 data-editable data-key="video-recruit-title">Recruit Message</h3>
+                <p data-editable data-key="video-recruit-text">仕事内容、チームの雰囲気、求める人物像を応募者へ伝える採用動画枠です。</p>
+                <a class="video-link" href="#" data-editable data-key="video-recruit-link">動画URLをここに設定</a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="recruit">
+      <div class="section-inner">
+        <div class="section-head">
+          <p class="kicker">Recruit</p>
+          <h2 data-editable data-key="recruit-title">日本の車両を世界へ届ける、新しい仲間を募集しています。</h2>
+          <p class="lead" data-editable data-key="recruit-lead">
+            EXSEAの仕事は、車を売るだけではありません。仕入れ、現場管理、写真、書類、海外とのコミュニケーションを通じて、日本品質のサービスを世界へ届ける仕事です。
+          </p>
+        </div>
+        <div class="recruit-hero">
+          <div class="recruit-message">
+            <h3 data-editable data-key="recruit-message-title">未経験でも、世界とつながる仕事に挑戦できます。</h3>
+            <p data-editable data-key="recruit-message-text">車が好きな方、海外ビジネスに関わりたい方、現場を丁寧に管理できる方、写真やSNSで魅力を伝えるのが得意な方を歓迎します。日本品質を守りながら、海外バイヤーの期待に応えるチームを一緒につくりましょう。</p>
+          </div>
+          <div class="role-grid">
+            <article class="role-card">
+              <strong data-editable data-key="role-1-tag">Sales / Buyer Support</strong>
+              <h3 data-editable data-key="role-1-title">海外営業・バイヤー対応</h3>
+              <p data-editable data-key="role-1-text">海外バイヤーへの車両提案、見積、問い合わせ対応、継続取引のフォローを担当します。英語や多言語スキルを活かせます。</p>
+            </article>
+            <article class="role-card">
+              <strong data-editable data-key="role-2-tag">Sourcing</strong>
+              <h3 data-editable data-key="role-2-title">車両買い付け・仕入れ補助</h3>
+              <p data-editable data-key="role-2-text">オークション、Dealer trade-in、業者間情報を確認し、条件に合う車両候補を探します。相場感と目利きを育てられる職種です。</p>
+            </article>
+            <article class="role-card">
+              <strong data-editable data-key="role-3-tag">Yard Operation</strong>
+              <h3 data-editable data-key="role-3-title">ヤード管理・写真撮影</h3>
+              <p data-editable data-key="role-3-text">入庫確認、車両写真、状態記録、在庫ステータス更新を担当します。海外の販売判断を支える重要なポジションです。</p>
+            </article>
+            <article class="role-card">
+              <strong data-editable data-key="role-4-tag">Export Admin</strong>
+              <h3 data-editable data-key="role-4-title">輸出事務・Booking管理</h3>
+              <p data-editable data-key="role-4-text">書類、船積みBooking、スケジュール管理、報告業務を担当します。正確さと段取り力が成果につながります。</p>
+            </article>
+          </div>
+        </div>
+
+        <div class="application-panel">
+          <aside class="application-note">
+            <h3 data-editable data-key="application-note-title">応募フォームも後付け連携できます。</h3>
+            <p data-editable data-key="application-note-text">現時点ではページ内で入力内容を確認する仮フォームです。公開時に採用管理ツール、Googleフォーム、n8n Webhook、Gmail通知へ接続できます。履歴書アップロード欄も後から追加可能です。</p>
+          </aside>
+          <form id="recruitForm">
+            <div class="field-grid">
+              <label>お名前 / Name
+                <input name="applicant_name" autocomplete="name" placeholder="例: 山田 太郎">
+              </label>
+              <label>メール / Email
+                <input name="applicant_email" type="email" autocomplete="email" placeholder="example@email.com">
+              </label>
+              <label>希望職種 / Position
+                <select name="position">
+                  <option>海外営業・バイヤー対応</option>
+                  <option>車両買い付け・仕入れ補助</option>
+                  <option>ヤード管理・写真撮影</option>
+                  <option>輸出事務・Booking管理</option>
+                  <option>まずは相談したい</option>
+                </select>
+              </label>
+              <label>勤務形態 / Work style
+                <select name="work_style">
+                  <option>正社員</option>
+                  <option>業務委託</option>
+                  <option>アルバイト・パート</option>
+                  <option>インターン</option>
+                  <option>相談したい</option>
+                </select>
+              </label>
+              <label>語学・経験 / Skills
+                <input name="skills" placeholder="例: 英語、車両販売、貿易事務、撮影">
+              </label>
+              <label>開始可能時期 / Availability
+                <input name="availability" placeholder="例: 即日 / 1か月後 / 相談">
+              </label>
+              <label class="full">自己PR・質問 / Message
+                <textarea name="recruit_message" placeholder="これまでの経験、興味のある仕事、質問などをご記入ください。"></textarea>
+              </label>
+            </div>
+            <p class="form-note" data-editable data-key="recruit-form-note">
+              応募送信機能は後付け実装用です。公開時は送信先、個人情報保護方針、履歴書アップロード欄を接続してください。
+            </p>
+            <div class="submit-row">
+              <button class="btn btn-dark" type="submit">応募内容を確認</button>
+              <span class="status" id="recruitStatus" aria-live="polite"></span>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-band">
+      <div class="cta-panel">
+        <div>
+          <h2 data-editable data-key="cta-title">まずは、あなたの国で売れる車両条件を聞かせてください。</h2>
+          <p data-editable data-key="cta-text">EXSEAは単発の見積だけでなく、継続仕入れ、販売用写真、ヤード管理、船積みまでを含めた調達体制を提案します。</p>
+        </div>
+        <div class="inventory-actions">
+          <a class="btn btn-primary" href="https://raitom-cyber.github.io/exsea-landing-page/" target="_blank" rel="noopener">在庫を見る</a>
+          <a class="btn btn-secondary" href="#contact">資料請求へ進む</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="form-section">
+      <div class="section-inner">
+        <div class="section-head">
+          <p class="kicker">Request Materials</p>
+          <h2 data-editable data-key="contact-title">資料請求・商談相談</h2>
+          <p class="lead" data-editable data-key="contact-lead">
+            海外バイヤー向け資料と採用向け資料を後から追加できるよう、問い合わせ種別を分けたフォーム構成にしています。
+          </p>
+        </div>
+        <div class="form-grid">
+          <aside class="contact-copy">
+            <h3 data-editable data-key="contact-side-title">フォームは後付け連携しやすい設計です。</h3>
+            <p data-editable data-key="contact-side-text">現時点では静的サイト用の仮フォームです。後からGoogleフォーム、HubSpot、n8n Webhook、CRM、採用管理ツールへ接続できます。</p>
+            <ul>
+              <li data-editable data-key="contact-bullet-1">海外バイヤー向け: 仕入れ条件、対象国、希望車種、月間台数</li>
+              <li data-editable data-key="contact-bullet-2">採用向け: 希望職種、経験領域、言語、勤務形態</li>
+              <li data-editable data-key="contact-bullet-3">資料送付: 会社紹介、輸出フロー、買い付け条件、採用案内を後付け可能</li>
+            </ul>
+          </aside>
+          <form id="requestForm">
+            <div class="choice-row" aria-label="問い合わせ種別">
+              <label class="choice">
+                <input type="radio" name="request_type" value="buyer" checked>
+                <strong>海外バイヤー向け資料 <span>Buyer deck / stock sourcing</span></strong>
+              </label>
+              <label class="choice">
+                <input type="radio" name="request_type" value="recruit">
+                <strong>採用向け資料 <span>Recruiting / team information</span></strong>
+              </label>
+            </div>
+            <div class="field-grid">
+              <label>お名前 / Name
+                <input name="name" autocomplete="name" placeholder="例: Taro Yamada">
+              </label>
+              <label>会社名 / Company
+                <input name="company" autocomplete="organization" placeholder="例: EXSEA Trading">
+              </label>
+              <label>メール / Email
+                <input name="email" type="email" autocomplete="email" placeholder="example@company.com">
+              </label>
+              <label>国・地域 / Country
+                <input name="country" autocomplete="country-name" placeholder="例: Kenya / UAE / Japan">
+              </label>
+              <label>希望資料 / Material
+                <select name="material">
+                  <option>会社紹介資料</option>
+                  <option>海外バイヤー向け買い付け資料</option>
+                  <option>採用向け会社案内</option>
+                  <option>新入社員募集要項</option>
+                  <option>輸出フロー資料</option>
+                </select>
+              </label>
+              <label>月間希望台数 / Monthly volume
+                <select name="volume">
+                  <option>未定</option>
+                  <option>1-5台</option>
+                  <option>6-20台</option>
+                  <option>21台以上</option>
+                  <option>採用問い合わせのため該当なし</option>
+                </select>
+              </label>
+              <label class="full">相談内容 / Message
+                <textarea name="message" placeholder="希望車種、対象国、予算、輸出港、採用希望職種などをご記入ください。"></textarea>
+              </label>
+            </div>
+            <p class="form-note" data-editable data-key="form-note">
+              送信機能は後付け実装用です。公開時はフォーム送信先、プライバシーポリシー、資料DL/メール送付フローを接続してください。
+            </p>
+            <div class="submit-row">
+              <button class="btn btn-dark" type="submit">送信内容を確認</button>
+              <span class="status" id="formStatus" aria-live="polite"></span>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="white">
+      <div class="section-inner">
+        <div class="section-head">
+          <p class="kicker">FAQ</p>
+          <h2 data-editable data-key="faq-title">よくある質問</h2>
+        </div>
+        <div class="faq-grid">
+          <article class="faq">
+            <h3 data-editable data-key="faq-1-title">オークション仕入れも対応できますか？</h3>
+            <p data-editable data-key="faq-1-text">対応可能です。EXSEAの強みは、オークションに加えてDealer trade-inを組み合わせ、バイヤーの条件に合う車両を広く探せる点です。</p>
+          </article>
+          <article class="faq">
+            <h3 data-editable data-key="faq-2-title">写真撮影や在庫管理だけの相談はできますか？</h3>
+            <p data-editable data-key="faq-2-text">可能です。ヤード入庫後の写真、状態確認、在庫ステータス整理など、販売支援に近い業務も相談できます。</p>
+          </article>
+          <article class="faq">
+            <h3 data-editable data-key="faq-3-title">海外バイヤー向け資料は後から追加できますか？</h3>
+            <p data-editable data-key="faq-3-text">はい。フォームの希望資料項目を利用して、会社紹介、買い付け資料、輸出フロー資料などを後から自動送付できる構成にしています。</p>
+          </article>
+          <article class="faq">
+            <h3 data-editable data-key="faq-4-title">採用ページとしても使えますか？</h3>
+            <p data-editable data-key="faq-4-text">使えます。採用向け資料の選択欄を用意しているため、募集職種、会社紹介、応募フォームへの導線を後から追加できます。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="section-inner">
+      <span data-editable data-key="footer-left">EXSEA / Made in Japan Quality Vehicle Export</span>
+      <span data-editable data-key="footer-right">Buyer materials and recruiting materials ready to connect.</span>
+    </div>
+  </footer>
+
+  <div class="editor" aria-label="編集パネル">
+    <div class="editor-title">
+      <span>編集モード</span>
+      <span id="editState">OFF</span>
+    </div>
+    <div class="editor-actions">
+      <button class="primary" type="button" id="toggleEdit">編集ON</button>
+      <button type="button" id="saveEdit">保存</button>
+      <button type="button" id="exportEdit">書出</button>
+    </div>
+    <small>編集ONにすると赤枠の文章を直接変更できます。保存するとこのブラウザに保持されます。</small>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "exsea-company-site-edits-v1";
+    const editableNodes = [...document.querySelectorAll("[data-editable][data-key]")];
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+
+    editableNodes.forEach((node) => {
+      const key = node.dataset.key;
+      if (saved[key]) node.innerHTML = saved[key];
+      node.setAttribute("contenteditable", "false");
+      node.setAttribute("spellcheck", "false");
+    });
+
+    const editState = document.getElementById("editState");
+    const toggleEdit = document.getElementById("toggleEdit");
+    const saveEdit = document.getElementById("saveEdit");
+    const exportEdit = document.getElementById("exportEdit");
+
+    function setEditing(isEditing) {
+      document.body.classList.toggle("editing", isEditing);
+      editableNodes.forEach((node) => node.setAttribute("contenteditable", String(isEditing)));
+      editState.textContent = isEditing ? "ON" : "OFF";
+      toggleEdit.textContent = isEditing ? "編集OFF" : "編集ON";
+    }
+
+    function collectEdits() {
+      return editableNodes.reduce((acc, node) => {
+        acc[node.dataset.key] = node.innerHTML.trim();
+        return acc;
+      }, {});
+    }
+
+    toggleEdit.addEventListener("click", () => setEditing(!document.body.classList.contains("editing")));
+
+    saveEdit.addEventListener("click", () => {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(collectEdits(), null, 2));
+      saveEdit.textContent = "保存済";
+      setTimeout(() => { saveEdit.textContent = "保存"; }, 1200);
+    });
+
+    exportEdit.addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(collectEdits(), null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = "exsea-site-copy.json";
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      URL.revokeObjectURL(url);
+    });
+
+    document.getElementById("requestForm").addEventListener("submit", (event) => {
+      event.preventDefault();
+      const data = Object.fromEntries(new FormData(event.currentTarget).entries());
+      const label = data.request_type === "buyer" ? "海外バイヤー向け資料" : "採用向け資料";
+      document.getElementById("formStatus").textContent = `${label}の送信先接続を後付けできます。`;
+      console.table(data);
+    });
+
+    document.getElementById("recruitForm").addEventListener("submit", (event) => {
+      event.preventDefault();
+      const data = Object.fromEntries(new FormData(event.currentTarget).entries());
+      document.getElementById("recruitStatus").textContent = `${data.position}の応募送信先を後付けできます。`;
+      console.table(data);
+    });
+  </script>
+</body>
+</html>
